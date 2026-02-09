@@ -13,39 +13,39 @@ datasource db {
 }
 
 model User {
-  id        String         @id         @default(uuid())
-  email     String
-  password  String
+  id       String @id @default(uuid())
+  email    String
+  password String
 }
 
 model Website {
-  id        String         @id          @default(uuid())
-  url       String
-  userId    String
-  ticks     websiteTick[]
+  id       String        @id @default(uuid())
+  url      String
+  userId   String
+  ticks    websiteTick[]
+  disabled Boolean       @default(false)
 }
 
 model Validator {
-  id           String         @id          @default(uuid())
-  publicKey    String
-  location     String
-  ip           String
-  ticks        websiteTick[]
+  id        String        @id @default(uuid())
+  publicKey String
+  location  String
+  ip        String
+  ticks     websiteTick[]
 }
 
 model websiteTick {
-  id           String        @id           @default(uuid())
-  websiteId    String
-  validatorId  String
-  createdID    DateTime
-  status       WebsiteStatus
-  latency      Float
-  website      Website       @relation(fields: [websiteId], references: [id])
-  validator    Validator     @relation(fields: [validatorId], references: [id])
+  id          String        @id @default(uuid())
+  websiteId   String
+  validatorId String
+  createdID   DateTime
+  status      WebsiteStatus
+  latency     Float
+  website     Website       @relation(fields: [websiteId], references: [id])
+  validator   Validator     @relation(fields: [validatorId], references: [id])
 }
 
 enum WebsiteStatus {
   Good
   Bad
 }
-  
